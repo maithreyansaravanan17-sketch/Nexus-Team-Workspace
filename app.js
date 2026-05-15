@@ -232,3 +232,12 @@ export async function dbMoveKanbanCard(id, targetCol) {
 window.doSignIn  = doSignIn;
 window.doSignUp  = doSignUp;
 window.doSignOut = doSignOut;
+// ------- github auth ----------
+export async function doGithubSignIn() {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'github',
+    options: { redirectTo: window.location.origin }
+  });
+  if (error) showToast('❌ ' + error.message);
+}
+window.doGithubSignIn = doGithubSignIn;
